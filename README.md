@@ -1,14 +1,166 @@
-The folder structure designed by our software architects ensures adherence to best practices:
+# Dog Adoption Platform
 
-- `controllers`: Contains the logic for handling incoming requests and returning responses to the client.
-- `models`: Defines the data models and interacts directly with the database.
-- `routes`: Manages the routes of your API, directing requests to the appropriate controller.
-- `middlewares`: Houses custom middleware functions, including authentication and rate limiting.
-- `.env`: Stores environment variables, such as database connection strings and the JWT secret.
-- `app.js`: The main entry point of your application, where you configure the Express app and connect all the pieces.
-- `db.js`: Manages the database connection.
-- `package.json`: Keeps track of npm packages and scripts necessary for your project.
+## Overview
 
-This structure provides a solid foundation for building a well-organized, scalable backend service. By separating concerns into dedicated directories and files, your project remains clean, navigable, and easier to debug and extend.
+A simple, full‑stack web application that allows users to register, log in, and manage a collection of dogs available for adoption. The backend is built with **Node.js**, **Express**, and **MongoDB**, following a clean MVC architecture. It provides RESTful APIs for authentication and CRUD operations on dog records, and serves EJS‑based views for a basic UI.
 
-View the rubric for this assessment [here](https://storage.googleapis.com/hatchways.appspot.com/employers/springboard/student_rubrics/Dog%20Adoption%20Platform%20Rubric.pdf)
+## Table of Contents
+
+- [Features](#features)
+- [Installation](#installation)
+- [Running the Application](#running-the-application)
+- [API Usage](#api-usage)
+- [Testing](#testing)
+- [Contribution Guidelines](#contribution-guidelines)
+- [License](#license)
+
+## Features
+
+- User authentication with JWT
+- Secure password hashing with bcrypt
+- CRUD operations for dog entries (create, read, update, delete)
+- Rate limiting and basic security middle‑wares
+- Simple UI built with EJS templates
+- Unit and integration tests with Mocha & Chai
+
+## Installation
+
+1. **Prerequisites**
+   - Node.js (v14 or later)
+   - npm (comes with Node)
+   - MongoDB instance (local or remote)
+
+2. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/dog-adoption-platform.git
+   cd dog-adoption-platform
+   ```
+
+3. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+4. **Configure environment variables**
+   Create a `.env` file in the root of the project and add the following keys:
+   ```env
+   MONGODB_URI=mongodb://localhost:27017/dogadoption
+   JWT_SECRET=your_jwt_secret_here
+   PORT=3000
+   ```
+   Adjust the values as needed for your environment.
+
+## Running the Application
+
+- **Development mode** (with nodemon if installed):
+  ```bash
+  npm run dev
+  ```
+
+- **Production mode**:
+  ```bash
+  npm start
+  ```
+
+The server will start on the port defined in `.env` (default `3000`). Open `http://localhost:3000` in your browser to view the app.
+
+## API Usage
+
+The API follows REST conventions and expects JSON payloads.
+
+- **Register a new user**
+  ```http
+  POST /api/auth/register
+  Content-Type: application/json
+
+  {
+    "username": "johndoe",
+    "password": "securePassword123"
+  }
+  ```
+
+- **Login**
+  ```http
+  POST /api/auth/login
+  Content-Type: application/json
+
+  {
+    "username": "johndoe",
+    "password": "securePassword123"
+  }
+  ```
+  Returns a JWT token to be used in the `Authorization` header for protected routes.
+
+- **Create a dog entry** (authenticated)
+  ```http
+  POST /api/dogs
+  Authorization: Bearer <JWT_TOKEN>
+  Content-Type: application/json
+
+  {
+    "name": "Buddy",
+    "breed": "Golden Retriever",
+    "age": 3,
+    "image": "https://example.com/buddy.jpg"
+  }
+  ```
+
+- **Get all dogs**
+  ```http
+  GET /api/dogs
+  ```
+
+- **Update a dog** (authenticated)
+  ```http
+  PUT /api/dogs/:id
+  Authorization: Bearer <JWT_TOKEN>
+  ```
+
+- **Delete a dog** (authenticated)
+  ```http
+  DELETE /api/dogs/:id
+  Authorization: Bearer <JWT_TOKEN>
+  ```
+
+For a full list of routes, refer to the `routes/` directory.
+
+## Testing
+
+The project includes unit and integration tests located in the `test/` folder.
+
+Run the test suite with:
+```bash
+npm test
+```
+
+Make sure the test database is configured (the test script sets its own in‑memory MongoDB instance).
+
+## Contribution Guidelines
+
+We welcome contributions! Please follow these steps:
+
+1. **Fork the repository**
+2. **Create a feature branch**
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+3. **Make your changes** – ensure code follows existing style and includes appropriate tests.
+4. **Run linting and tests**
+   ```bash
+   npm run lint   # if a lint script is defined
+   npm test
+   ```
+5. **Commit your changes** with clear, descriptive commit messages.
+6. **Push to your fork** and open a Pull Request against the `main` branch.
+   - Provide a concise description of the changes.
+   - Link any related issues.
+
+Please adhere to the existing code style and include documentation updates when adding new features.
+
+## License
+
+This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
+
+---
+
+*Generated by the documentation agent.*
